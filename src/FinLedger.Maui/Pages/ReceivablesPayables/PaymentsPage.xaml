@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.PaymentsPage"
+             Title="Payments">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Payments" FontSize="20" FontAttributes="Bold" />
+        <Label Text="Customer collections and vendor disbursements" FontSize="12" TextColor="Gray" />
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Record Collection" Clicked="OnRecordCollectionClicked" />
+            <Button Text="Record Disbursement" Clicked="OnRecordDisbursementClicked" />
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+        </HorizontalStackLayout>
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="PaymentsList" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding PaymentNumber}" FontAttributes="Bold" />
+                            <Label Text="{Binding PaymentDate, StringFormat='Date: {0:yyyy-MM-dd}'}" />
+                            <Label Text="{Binding PaymentMethod}" FontSize="12" />
+                            <Label Text="{Binding Amount, StringFormat='Amount: {0:N2}'}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Invoice.InvoiceNumber, StringFormat='Invoice: {0}'}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Bill.BillNumber, StringFormat='Bill: {0}'}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding ReferenceNo, StringFormat='Reference: {0}'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

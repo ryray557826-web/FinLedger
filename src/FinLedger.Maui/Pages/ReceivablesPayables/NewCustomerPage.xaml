@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.NewCustomerPage"
+             Title="New Customer">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="New Customer" FontSize="20" FontAttributes="Bold" />
+            <Entry x:Name="CodeEntry" Placeholder="Customer Code" MaxLength="50" />
+            <Entry x:Name="NameEntry" Placeholder="Customer Name" MaxLength="200" />
+            <Entry x:Name="EmailEntry" Placeholder="Email (optional)" MaxLength="255" />
+            <Entry x:Name="TaxIdEntry" Placeholder="Tax ID (optional)" MaxLength="50" />
+            <Entry x:Name="ContactEntry" Placeholder="Contact No (optional)" MaxLength="50" />
+            <Entry x:Name="AddressEntry" Placeholder="Address (optional)" MaxLength="500" />
+            <Entry x:Name="TermsEntry" Placeholder="Payment Terms (days)" Keyboard="Numeric" Text="30" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Button Text="Save" Clicked="OnSaveClicked" />
+            <Button Text="Back to Customers" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

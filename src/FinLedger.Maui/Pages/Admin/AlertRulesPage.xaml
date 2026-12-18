@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.AlertRulesPage"
+             Title="Alert Rules">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Alert Rules" FontSize="20" FontAttributes="Bold" />
+        <Button Text="Refresh" Clicked="OnRefreshClicked" />
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="RulesList" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding RuleCode}" FontAttributes="Bold" />
+                            <Label Text="{Binding RuleName}" />
+                            <Label Text="{Binding ThresholdValue, StringFormat='Threshold: {0:N2}'}" FontSize="12" />
+                            <Label Text="{Binding Severity}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

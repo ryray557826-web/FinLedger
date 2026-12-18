@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.NewUserPage"
+             Title="New User">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="New User" FontSize="20" FontAttributes="Bold" />
+
+            <Label Text="Username" FontSize="12" TextColor="Gray" />
+            <Entry x:Name="UserNameEntry" Placeholder="Username" MaxLength="50" />
+
+            <Label Text="Full Name" FontSize="12" TextColor="Gray" />
+            <Entry x:Name="FullNameEntry" Placeholder="Full Name" MaxLength="100" />
+
+            <Label Text="Email" FontSize="12" TextColor="Gray" />
+            <Entry x:Name="EmailEntry" Placeholder="Email" MaxLength="100" Keyboard="Email" />
+
+            <Label Text="Role" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="RolePicker" Title="Select a role" />
+
+            <Label Text="Department" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="DepartmentPicker" Title="Select a department" />
+
+            <Label Text="Initial Password" FontSize="12" TextColor="Gray" />
+            <Entry x:Name="PasswordEntry" Placeholder="At least 6 characters" IsPassword="True" />
+
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Button x:Name="CreateButton" Text="Create User" Clicked="OnSaveClicked" />
+            <Button Text="Back to Users" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

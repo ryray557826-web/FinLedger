@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.ExpenseClaimDetailsPage"
+             Title="Expense Claim Details">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="Expense Claim Details" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="HeaderLabel" FontSize="14" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <Label Text="Lines" FontAttributes="Bold" />
+            <CollectionView x:Name="LinesList" SelectionMode="None" HeightRequest="260">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8" Margin="0,2" CornerRadius="4">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Description}" FontAttributes="Bold" />
+                                <Label Text="{Binding Account.AccountCode}" FontSize="12" />
+                                <Label Text="{Binding Amount, StringFormat='Amount: {0:N2}'}" FontSize="12" />
+                                <Label Text="{Binding ReceiptPath, StringFormat='Receipt: {0}'}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Review Notes:" FontAttributes="Bold" />
+            <Editor x:Name="ApprovalNotesEditor" HeightRequest="80" Placeholder="Approval or rejection remarks" />
+
+            <VerticalStackLayout x:Name="DraftPanel" Spacing="4" IsVisible="False">
+                <Button Text="Submit for Approval" Clicked="OnSubmitClicked" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ReviewPanel" Spacing="4" IsVisible="False">
+                <Label Text="Manager Decision" FontAttributes="Bold" />
+                <Button Text="Approve and Post" Clicked="OnApproveClicked" />
+                <Button Text="Reject Claim" Clicked="OnRejectClicked" />
+            </VerticalStackLayout>
+
+            <Button Text="Back to Expense Claims" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

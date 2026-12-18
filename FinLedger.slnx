@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="check-system.ps1" />
+  </Folder>
+  <Folder Name="/deploy/sql/">
+    <File Path="deploy/sql/01_init_finledgerdb.sql" />
+    <File Path="deploy/sql/01_init_monsterasp.sql" />
+    <File Path="deploy/sql/02_backup_finledgerdb.sql" />
+    <File Path="deploy/sql/03_restore_finledgerdb.sql" />
+    <File Path="deploy/sql/backup.ps1" />
+    <File Path="deploy/sql/restore.ps1" />
+  </Folder>
+  <Folder Name="/assets/brand/">
+    <File Path="assets/brand/finledger-logo.png" />
+    <File Path="assets/brand/finledger.ico" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/FinLedger.Application/FinLedger.Application.csproj" />
+    <Project Path="src/FinLedger.Desktop/FinLedger.Desktop.csproj" />
+    <Project Path="src/FinLedger.Domain/FinLedger.Domain.csproj" />
+    <Project Path="src/FinLedger.Infrastructure/FinLedger.Infrastructure.csproj" />
+    <Project Path="src/FinLedger.Maui/FinLedger.Maui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FinLedger.Tests/FinLedger.Tests.csproj" />
+  </Folder>
+</Solution>

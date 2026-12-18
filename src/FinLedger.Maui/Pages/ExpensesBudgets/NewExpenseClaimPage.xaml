@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.NewExpenseClaimPage"
+             Title="New Expense Claim">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="New Expense Claim" FontSize="20" FontAttributes="Bold" />
+            <Label Text="Submit receipts for reimbursement and track manager approvals." FontSize="12" TextColor="Gray" />
+
+            <Label Text="Submission Date:" FontAttributes="Bold" />
+            <DatePicker x:Name="SubmissionDatePicker" />
+
+            <Label Text="Lines" FontAttributes="Bold" />
+            <CollectionView x:Name="LinesList" SelectionMode="None" HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8" Margin="0,2" CornerRadius="4">
+                            <Grid ColumnDefinitions="*,60">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Description}" FontAttributes="Bold" />
+                                    <Label Text="{Binding AccountLabel}" FontSize="12" />
+                                    <Label Text="{Binding LineInfo}" FontSize="12" TextColor="Gray" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Edit" Clicked="OnLineEditClicked" CommandParameter="{Binding Index}" FontSize="12" Padding="4" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Add/Edit Line" FontAttributes="Bold" />
+            <Picker x:Name="AccountPicker" Title="Expense Account" />
+            <Entry x:Name="AmountEntry" Placeholder="Amount" Keyboard="Numeric" Text="0" />
+            <Entry x:Name="DescriptionEntry" Placeholder="Description" />
+            <Entry x:Name="ReceiptEntry" Placeholder="Receipt reference (optional)" />
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="AddLineButton" Text="Add Line" Clicked="OnAddLineClicked" />
+                <Button x:Name="DeleteLineButton" Text="Delete Line" Clicked="OnDeleteLineClicked" IsVisible="False" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="TotalsLabel" FontAttributes="Bold" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Save Draft" Clicked="OnSaveDraftClicked" />
+                <Button Text="Submit for Approval" Clicked="OnSubmitClicked" />
+                <Button Text="Cancel" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

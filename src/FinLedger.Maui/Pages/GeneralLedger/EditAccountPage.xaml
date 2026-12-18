@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.EditAccountPage"
+             Title="Edit Account">
+    <VerticalStackLayout Padding="16" Spacing="10">
+        <Label Text="Edit Account" FontSize="20" FontAttributes="Bold" />
+        <Entry x:Name="CodeEntry" Placeholder="Account Code" MaxLength="50" />
+        <Entry x:Name="NameEntry" Placeholder="Account Name" MaxLength="200" />
+        <Label Text="Account Type" FontSize="12" TextColor="Gray" />
+        <Picker x:Name="TypePicker" Title="Select Type" />
+        <Label x:Name="StatusInfoLabel" TextColor="Gray" FontSize="12" />
+        <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+        <Button Text="Save Changes" Clicked="OnSaveClicked" />
+        <Button Text="Back to Chart of Accounts" Clicked="OnBackClicked" />
+    </VerticalStackLayout>
+</ContentPage>

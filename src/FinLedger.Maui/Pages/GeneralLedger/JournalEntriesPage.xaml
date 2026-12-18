@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.JournalEntriesPage"
+             Title="Journal Entries">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Journal Entries" FontSize="20" FontAttributes="Bold" />
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="New Entry" Clicked="OnNewClicked" />
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+            <Button Text="View Details" Clicked="OnViewDetailsClicked" />
+        </HorizontalStackLayout>
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="EntriesList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding EntryNumber}" FontAttributes="Bold" />
+                            <Label Text="{Binding PostingDate, StringFormat='Posted: {0:yyyy-MM-dd}'}" />
+                            <Label Text="{Binding Status}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

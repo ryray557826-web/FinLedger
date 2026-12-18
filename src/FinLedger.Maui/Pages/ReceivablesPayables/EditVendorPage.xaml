@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.EditVendorPage"
+             Title="Edit Vendor">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="Edit Vendor" FontSize="20" FontAttributes="Bold" />
+            <Entry x:Name="CodeEntry" Placeholder="Vendor Code" MaxLength="50" />
+            <Entry x:Name="NameEntry" Placeholder="Vendor Name" MaxLength="200" />
+            <Entry x:Name="EmailEntry" Placeholder="Email (optional)" MaxLength="255" />
+            <Entry x:Name="TaxIdEntry" Placeholder="Tax ID (optional)" MaxLength="50" />
+            <Entry x:Name="ContactEntry" Placeholder="Contact No (optional)" MaxLength="50" />
+            <Entry x:Name="AddressEntry" Placeholder="Address (optional)" MaxLength="500" />
+            <Entry x:Name="TermsEntry" Placeholder="Payment Terms (days)" Keyboard="Numeric" />
+            <Label x:Name="StatusInfoLabel" TextColor="Gray" FontSize="12" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Button Text="Save Changes" Clicked="OnSaveClicked" />
+            <Button Text="Back to Vendors" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

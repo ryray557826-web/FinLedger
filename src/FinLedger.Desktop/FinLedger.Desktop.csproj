@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>..\..\assets\brand\finledger.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="FinLedger.Domain.Enums" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FinLedger.Domain\FinLedger.Domain.csproj" />
+    <ProjectReference Include="..\FinLedger.Application\FinLedger.Application.csproj" />
+    <ProjectReference Include="..\FinLedger.Infrastructure\FinLedger.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Content Include="..\..\assets\brand\finledger-logo.png" Link="assets\brand\finledger-logo.png" Condition="Exists('..\..\assets\brand\finledger-logo.png')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="9.0.4" />
+      <Content Include="..\..\assets\brand\finledger.ico" Link="assets\brand\finledger.ico" Condition="Exists('..\..\assets\brand\finledger.ico')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
+

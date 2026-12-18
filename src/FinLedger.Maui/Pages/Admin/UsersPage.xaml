@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.UsersPage"
+             Title="Users &amp; Roles">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16" RowSpacing="8">
+        <Label Grid.Row="0" Text="Users &amp; Roles" FontSize="20" FontAttributes="Bold" />
+
+        <Entry Grid.Row="1"
+               x:Name="SearchEntry"
+               Placeholder="Search name or username..."
+               TextChanged="OnSearchChanged" />
+
+        <HorizontalStackLayout Grid.Row="2" Spacing="8">
+            <Button x:Name="NewButton" Text="New User" Clicked="OnNewClicked" />
+            <Button x:Name="EditButton" Text="Edit / Role" Clicked="OnEditClicked" />
+            <Button x:Name="ToggleButton" Text="Active / Inactive" Clicked="OnToggleClicked" />
+            <Button x:Name="UnlockButton" Text="Unlock Account" Clicked="OnUnlockClicked" />
+        </HorizontalStackLayout>
+
+        <Label Grid.Row="3"
+               x:Name="StatusLabel"
+               TextColor="Gray"
+               FontSize="12" />
+
+        <CollectionView Grid.Row="4"
+                        x:Name="UsersList"
+                        SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                            <Label Text="{Binding UserName}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Email}" FontSize="12" />
+                            <Label Text="{Binding Summary}" FontSize="12" />
+                            <Label Text="{Binding DepartmentName}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding LockStatus}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

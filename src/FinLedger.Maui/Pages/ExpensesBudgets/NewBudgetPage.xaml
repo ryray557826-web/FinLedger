@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.NewBudgetPage"
+             Title="Set Budget">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label x:Name="HeaderLabel" Text="Set Budget" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="SubtitleLabel"
+                   Text="Allocate a department expense budget for a fiscal period."
+                   FontSize="12"
+                   TextColor="Gray" />
+
+            <Label Text="Fiscal Period" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="PeriodPicker" Title="Select period" />
+
+            <Label Text="Department" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="DeptPicker" Title="Select department" />
+
+            <Label Text="Expense Account" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="AccountPicker" Title="Select account" />
+
+            <Label Text="Budget Amount" FontSize="12" TextColor="Gray" />
+            <Entry x:Name="AmountEntry" Keyboard="Numeric" Placeholder="e.g. 100000" />
+
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="SaveButton" Text="Save Budget" Clicked="OnSaveClicked" />
+                <Button Text="Cancel" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

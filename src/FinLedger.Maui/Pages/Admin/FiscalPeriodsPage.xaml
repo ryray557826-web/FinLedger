@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.FiscalPeriodsPage"
+             Title="Fiscal Periods">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Fiscal Periods" FontSize="20" FontAttributes="Bold" />
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+            <Button x:Name="NewButton" Text="New Period" Clicked="OnNewClicked" />
+            <Button x:Name="EditButton" Text="Edit Selected" Clicked="OnEditClicked" />
+            <Button x:Name="ToggleButton" Text="Toggle Lock/Open" Clicked="OnToggleClicked" />
+        </HorizontalStackLayout>
+        <Label x:Name="AccessNoticeLabel"
+               Text="Read-only: only an active SuperAdmin can create, edit, or lock fiscal periods."
+               TextColor="DarkGoldenrod"
+               FontSize="12"
+               IsVisible="False" />
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="PeriodsList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding PeriodName}" FontAttributes="Bold" />
+                            <Label Text="{Binding StartDate, StringFormat='Start: {0:yyyy-MM-dd}'}" FontSize="12" />
+                            <Label Text="{Binding EndDate, StringFormat='End: {0:yyyy-MM-dd}'}" FontSize="12" />
+                            <Label Text="{Binding Status}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

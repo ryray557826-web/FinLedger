@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.EditDraftInvoicePage"
+             Title="Edit Draft Invoice">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Edit Draft Invoice" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="HeaderLabel" FontSize="14" />
+
+            <Label Text="Invoice Header" FontAttributes="Bold" />
+            <Picker x:Name="CustomerPicker" Title="Customer" />
+            <Label Text="Issue Date:" FontAttributes="Bold" />
+            <DatePicker x:Name="InvoiceDatePicker" />
+            <Label Text="Due Date:" FontAttributes="Bold" />
+            <DatePicker x:Name="DueDatePicker" />
+
+            <Label Text="Totals" FontAttributes="Bold" />
+            <Label x:Name="TotalsLabel" FontSize="12" />
+
+            <Label Text="Lines" FontAttributes="Bold" />
+            <CollectionView x:Name="LinesList" SelectionMode="None" HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8" Margin="0,2" CornerRadius="4" BorderColor="LightGray">
+                            <VerticalStackLayout Spacing="4">
+                                <Grid ColumnDefinitions="*,60">
+                                    <VerticalStackLayout Grid.Column="0">
+                                        <Label Text="{Binding Line.Description}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Line.LineInfo}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Edit" Clicked="OnLineEditClicked" CommandParameter="{Binding Index}" FontSize="12" Padding="4"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Add/Edit Line" FontAttributes="Bold" />
+            <Picker x:Name="AccountPicker" Title="Revenue Account" />
+            <Picker x:Name="TaxPicker" Title="Tax Code" />
+            <Entry x:Name="DescEntry" Placeholder="Description" />
+            <Entry x:Name="QtyEntry" Placeholder="Quantity" Keyboard="Numeric" Text="1" />
+            <Entry x:Name="PriceEntry" Placeholder="Unit Price" Keyboard="Numeric" Text="0" />
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="AddLineButton" Text="Add Line" Clicked="OnAddLineClicked" />
+                <Button x:Name="DeleteLineButton" Text="Delete Line" Clicked="OnDeleteLineClicked" IsVisible="False" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Save Draft" Clicked="OnSaveClicked" />
+                <Button Text="Post Invoice" Clicked="OnPostClicked" />
+                <Button Text="Void Invoice" Clicked="OnVoidClicked" />
+            </HorizontalStackLayout>
+            <Button Text="Back" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

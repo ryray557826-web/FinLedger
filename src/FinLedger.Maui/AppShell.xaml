@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FinLedger.Maui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FinLedger.Maui"
+    Title="FinLedger">
+
+    <FlyoutItem Title="Home">
+        <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Chart of Accounts">
+        <ShellContent ContentTemplate="{DataTemplate local:ChartOfAccountsPage}" Route="ChartOfAccountsPage" />
+    </FlyoutItem>
+    <ShellContent Title="Edit Account" ContentTemplate="{DataTemplate local:EditAccountPage}" Route="EditAccountPage" IsVisible="False" />
+    <ShellContent Title="New Account" ContentTemplate="{DataTemplate local:NewAccountPage}" Route="NewAccountPage" IsVisible="False" />
+    <FlyoutItem Title="Departments">
+        <ShellContent ContentTemplate="{DataTemplate local:DepartmentsPage}" Route="DepartmentsPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="New Department">
+        <ShellContent ContentTemplate="{DataTemplate local:NewDepartmentPage}" Route="NewDepartmentPage" />
+    </FlyoutItem>
+    <ShellContent Title="Edit Department" ContentTemplate="{DataTemplate local:EditDepartmentPage}" Route="EditDepartmentPage" IsVisible="False" />
+    <FlyoutItem Title="Tax Codes">
+        <ShellContent ContentTemplate="{DataTemplate local:TaxCodesPage}" Route="TaxCodesPage" />
+    </FlyoutItem>
+    <ShellContent Title="New Tax Code" ContentTemplate="{DataTemplate local:NewTaxCodePage}" Route="NewTaxCodePage" IsVisible="False" />
+    <ShellContent Title="Edit Tax Code" ContentTemplate="{DataTemplate local:EditTaxCodePage}" Route="EditTaxCodePage" IsVisible="False" />
+    <FlyoutItem x:Name="FiscalPeriodsFlyout" Title="Fiscal Periods">
+        <ShellContent ContentTemplate="{DataTemplate local:FiscalPeriodsPage}" Route="FiscalPeriodsPage" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="UsersFlyout" Title="Users &amp; Roles">
+        <ShellContent ContentTemplate="{DataTemplate local:UsersPage}" Route="UsersPage" />
+    </FlyoutItem>
+    <FlyoutItem x:Name="AuditFlyout" Title="Audit Trail">
+        <ShellContent ContentTemplate="{DataTemplate local:AuditTrailPage}" Route="AuditTrailPage" />
+    </FlyoutItem>
+    <ShellContent Title="New User" ContentTemplate="{DataTemplate local:NewUserPage}" Route="NewUserPage" IsVisible="False" />
+    <ShellContent Title="Edit User" ContentTemplate="{DataTemplate local:EditUserPage}" Route="EditUserPage" IsVisible="False" />
+    <ShellContent Title="New Fiscal Period" ContentTemplate="{DataTemplate local:NewFiscalPeriodPage}" Route="NewFiscalPeriodPage" IsVisible="False" />
+    <ShellContent Title="Edit Fiscal Period" ContentTemplate="{DataTemplate local:EditFiscalPeriodPage}" Route="EditFiscalPeriodPage" IsVisible="False" />
+    <FlyoutItem Title="Customers">
+        <ShellContent ContentTemplate="{DataTemplate local:CustomersPage}" Route="CustomersPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="New Customer">
+        <ShellContent ContentTemplate="{DataTemplate local:NewCustomerPage}" Route="NewCustomerPage" />
+    </FlyoutItem>
+    <ShellContent Title="Edit Customer" ContentTemplate="{DataTemplate local:EditCustomerPage}" Route="EditCustomerPage" IsVisible="False" />
+    <FlyoutItem Title="Vendors">
+        <ShellContent ContentTemplate="{DataTemplate local:VendorsPage}" Route="VendorsPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="New Vendor">
+        <ShellContent ContentTemplate="{DataTemplate local:NewVendorPage}" Route="NewVendorPage" />
+    </FlyoutItem>
+    <ShellContent Title="Edit Vendor" ContentTemplate="{DataTemplate local:EditVendorPage}" Route="EditVendorPage" IsVisible="False" />
+    <FlyoutItem Title="Invoices">
+        <ShellContent ContentTemplate="{DataTemplate local:InvoicesPage}" Route="InvoicesPage" />
+    </FlyoutItem>
+    <ShellContent Title="Invoice Details" ContentTemplate="{DataTemplate local:InvoiceDetailsPage}" Route="InvoiceDetailsPage" IsVisible="False" />
+    <ShellContent Title="New Invoice" ContentTemplate="{DataTemplate local:NewInvoicePage}" Route="NewInvoicePage" IsVisible="False" />
+    <ShellContent Title="Edit Draft Invoice" ContentTemplate="{DataTemplate local:EditDraftInvoicePage}" Route="EditDraftInvoicePage" IsVisible="False" />
+    <FlyoutItem Title="Bills">
+        <ShellContent ContentTemplate="{DataTemplate local:BillsPage}" Route="BillsPage" />
+    </FlyoutItem>
+    <ShellContent Title="Bill Details" ContentTemplate="{DataTemplate local:BillDetailsPage}" Route="BillDetailsPage" IsVisible="False" />
+    <ShellContent Title="New Bill" ContentTemplate="{DataTemplate local:NewBillPage}" Route="NewBillPage" IsVisible="False" />
+    <ShellContent Title="Edit Draft Bill" ContentTemplate="{DataTemplate local:EditDraftBillPage}" Route="EditDraftBillPage" IsVisible="False" />
+    <FlyoutItem Title="Journal Entries">
+        <ShellContent ContentTemplate="{DataTemplate local:JournalEntriesPage}" Route="JournalEntriesPage" />
+    </FlyoutItem>
+    <ShellContent Title="New Journal Entry" ContentTemplate="{DataTemplate local:NewJournalEntryPage}" Route="NewJournalEntryPage" IsVisible="False" />
+    <ShellContent Title="Journal Entry Details" ContentTemplate="{DataTemplate local:JournalEntryDetailsPage}" Route="JournalEntryDetailsPage" IsVisible="False" />
+    <FlyoutItem Title="Expense Claims">
+        <ShellContent ContentTemplate="{DataTemplate local:ExpenseClaimsPage}" Route="ExpenseClaimsPage" />
+    </FlyoutItem>
+    <ShellContent Title="New Expense Claim" ContentTemplate="{DataTemplate local:NewExpenseClaimPage}" Route="NewExpenseClaimPage" IsVisible="False" />
+    <FlyoutItem Title="Budgets">
+        <ShellContent ContentTemplate="{DataTemplate local:BudgetsPage}" Route="BudgetsPage" />
+    </FlyoutItem>
+    <ShellContent Title="Set Budget" ContentTemplate="{DataTemplate local:NewBudgetPage}" Route="NewBudgetPage" IsVisible="False" />
+    <FlyoutItem Title="Alert Rules">
+        <ShellContent ContentTemplate="{DataTemplate local:AlertRulesPage}" Route="AlertRulesPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Payments">
+        <ShellContent ContentTemplate="{DataTemplate local:PaymentsPage}" Route="PaymentsPage" />
+    </FlyoutItem>
+    <ShellContent Title="Record Payment" ContentTemplate="{DataTemplate local:RecordPaymentPage}" Route="RecordPaymentPage" IsVisible="False" />
+    <FlyoutItem Title="System Alerts">
+        <ShellContent ContentTemplate="{DataTemplate local:SystemAlertsPage}" Route="SystemAlertsPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Aging (AR/AP)">
+        <ShellContent ContentTemplate="{DataTemplate local:AgingPage}" Route="AgingPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Financial Statements">
+        <ShellContent ContentTemplate="{DataTemplate local:FinancialStatementsPage}" Route="FinancialStatementsPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Tax Summary">
+        <ShellContent ContentTemplate="{DataTemplate local:TaxSummaryPage}" Route="TaxSummaryPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Budget vs Actual">
+        <ShellContent ContentTemplate="{DataTemplate local:BudgetVsActualPage}" Route="BudgetVsActualPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="QoQ Comparison">
+        <ShellContent ContentTemplate="{DataTemplate local:QoQComparisonPage}" Route="QoQComparisonPage" />
+    </FlyoutItem>
+    <FlyoutItem Title="Projections">
+        <ShellContent ContentTemplate="{DataTemplate local:ProjectionsPage}" Route="ProjectionsPage" />
+    </FlyoutItem>
+    <ShellContent Title="Expense Claim Details" ContentTemplate="{DataTemplate local:ExpenseClaimDetailsPage}" Route="ExpenseClaimDetailsPage" IsVisible="False" />
+
+</Shell>

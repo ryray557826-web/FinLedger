@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.FinancialStatementsPage"
+             Title="Financial Statements">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Financial Statements" FontSize="20" FontAttributes="Bold" />
+            <Picker x:Name="ReportPicker" Title="Report" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label Text="Start date (income statement)" FontSize="12" TextColor="Gray" />
+                    <DatePicker x:Name="StartDatePicker" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                    <Label Text="As-of / end date" FontSize="12" TextColor="Gray" />
+                    <DatePicker x:Name="AsOfPicker" />
+                </VerticalStackLayout>
+            </Grid>
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Load" Clicked="OnLoadClicked" />
+                <Button Text="Export CSV" Clicked="OnExportClicked" />
+            </HorizontalStackLayout>
+            <Label x:Name="SummaryLabel" FontSize="12" TextColor="Gray" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <CollectionView x:Name="RowsList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8" Margin="0,2" CornerRadius="4">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Line1}" FontAttributes="Bold" />
+                                <Label Text="{Binding Line2}" FontSize="12" />
+                                <Label Text="{Binding Line3}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

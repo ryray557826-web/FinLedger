@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.BillDetailsPage"
+             Title="Bill Details">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="Bill Details" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="HeaderLabel" FontSize="14" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <Label Text="Lines" FontAttributes="Bold" />
+            <CollectionView x:Name="LinesList" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="8" Margin="0,2" CornerRadius="4">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Description}" FontAttributes="Bold" />
+                                <Label Text="{Binding Amount, StringFormat='Amount: {0:N2}'}" FontSize="12" />
+                                <Label Text="{Binding TaxCode.TaxName, StringFormat='Tax: {0}'}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <VerticalStackLayout x:Name="PaymentPanel" Spacing="4" IsVisible="False">
+                <Label Text="Disbursement" FontAttributes="Bold" />
+                <Button Text="Record Disbursement" Clicked="OnRecordPaymentClicked" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ReversalPanel" Spacing="4" IsVisible="False">
+                <Label Text="Reversal Date:" FontAttributes="Bold" />
+                <DatePicker x:Name="ReversalDatePicker" />
+                <Button x:Name="ReverseButton" Text="Reverse Bill" Clicked="OnReverseClicked" />
+            </VerticalStackLayout>
+
+            <Button Text="Back to Bills" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

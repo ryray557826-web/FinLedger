@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.VendorsPage"
+             Title="Vendors">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Vendors" FontSize="20" FontAttributes="Bold" />
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+            <Button Text="New Vendor" Clicked="OnNewClicked" />
+            <Button Text="Edit Selected" Clicked="OnEditClicked" />
+            <Button Text="Toggle Active/Inactive" Clicked="OnToggleClicked" />
+        </HorizontalStackLayout>
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="VendorsList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding VendorCode}" FontAttributes="Bold" />
+                            <Label Text="{Binding VendorName}" />
+                            <Label Text="{Binding Email}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Status}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

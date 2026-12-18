@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.SystemAlertsPage"
+             Title="System Alerts">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="System Alerts" FontSize="20" FontAttributes="Bold" />
+        <Label Text="Budget warnings, cost surges, and projected overruns"
+               FontSize="12"
+               TextColor="Gray" />
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Run Smart Engine" Clicked="OnRunSmartEngineClicked" />
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+            <Button Text="Dismiss Selected" Clicked="OnDismissClicked" />
+        </HorizontalStackLayout>
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="AlertsList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Message}" FontAttributes="Bold" />
+                            <Label Text="{Binding Rule.RuleName}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Rule.Severity, StringFormat='Severity: {0}'}" FontSize="12" />
+                            <Label Text="{Binding DateCreated, StringFormat='Created: {0:yyyy-MM-dd HH:mm}'}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding IsDismissed, StringFormat='Dismissed: {0}'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

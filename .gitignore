@@ -1,0 +1,72 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio / IDE
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# Test / coverage
+TestResults/
+*.coverage
+*.coveragexml
+*.trx
+
+# Logs and local runtime data
+logs/
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# NuGet / tooling caches
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# Publish outputs (keep publish profiles in source control)
+**/PublishProfiles/*.user
+
+# Local secrets / backups (never commit)
+*.dpapi
+*.bak
+*.bacpac
+*.env
+.env
+.env.*
+
+# SQLite/local dev DB files (if created locally)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Generated temp
+*.tmp
+*.temp
+
+# Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# VS Code local settings (optional personal settings)
+.vscode/
+
+# JetBrains
+*.iml

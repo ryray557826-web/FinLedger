@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.BudgetsPage"
+             Title="Budgets">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Budgets" FontSize="20" FontAttributes="Bold" />
+        <Label Text="Department expense budgets by fiscal period" FontSize="12" TextColor="Gray" />
+
+        <Label Text="Fiscal Period:" FontAttributes="Bold" />
+        <Picker x:Name="PeriodPicker" Title="Select period" SelectedIndexChanged="OnPeriodChanged" />
+
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Set Budget" Clicked="OnSetBudgetClicked" />
+            <Button x:Name="EditButton" Text="Edit" Clicked="OnEditClicked" IsEnabled="False" />
+            <Button x:Name="DeleteButton" Text="Delete" Clicked="OnDeleteClicked" IsEnabled="False" />
+            <Button x:Name="CopyButton" Text="Copy Previous" Clicked="OnCopyPreviousClicked" IsEnabled="False" />
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+        <CollectionView x:Name="BudgetsList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Department.DepartmentName}" FontAttributes="Bold" />
+                            <Label Text="{Binding Account.AccountCode, StringFormat='Account: {0}'}" />
+                            <Label Text="{Binding Account.AccountName}" />
+                            <Label Text="{Binding BudgetAmount, StringFormat='Budget: {0:N2}'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

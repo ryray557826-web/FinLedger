@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.RecordPaymentPage"
+             Title="Record Payment">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label x:Name="HeaderLabel" Text="Record Payment" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="SubtitleLabel" FontSize="12" TextColor="Gray" />
+
+            <Label Text="Open Document:" FontAttributes="Bold" />
+            <Picker x:Name="DocumentPicker" Title="Select an open document" SelectedIndexChanged="OnDocumentChanged" ItemDisplayBinding="{Binding Display}" />
+            <Label x:Name="DocumentInfoLabel" FontSize="12" TextColor="Gray" />
+
+            <Label Text="Payment Date:" FontAttributes="Bold" />
+            <DatePicker x:Name="PaymentDatePicker" />
+
+            <Label Text="Amount:" FontAttributes="Bold" />
+            <Entry x:Name="AmountEntry" Placeholder="Amount" Keyboard="Numeric" Text="0" />
+
+            <Label Text="Payment Method:" FontAttributes="Bold" />
+            <Picker x:Name="PaymentMethodPicker" Title="Payment method" />
+
+            <Label Text="Cash/Bank Account:" FontAttributes="Bold" />
+            <Picker x:Name="CashAccountPicker" Title="Cash or bank account" />
+
+            <Label Text="Reference No. (optional):" FontAttributes="Bold" />
+            <Entry x:Name="ReferenceEntry" Placeholder="Check no., bank reference, etc." />
+
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="SaveButton" Text="Record Payment" Clicked="OnSaveClicked" />
+                <Button Text="Cancel" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

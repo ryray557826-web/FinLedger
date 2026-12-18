@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.NewBillPage"
+             Title="New Bill (Draft)">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="New Bill (Draft Header)" FontSize="20" FontAttributes="Bold" />
+            <Label Text="Vendor" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="VendorPicker" Title="Select vendor" />
+            <Label Text="Bill Date" FontSize="12" TextColor="Gray" />
+            <DatePicker x:Name="BillDatePicker" />
+            <Label Text="Due Date" FontSize="12" TextColor="Gray" />
+            <DatePicker x:Name="DueDatePicker" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Button Text="Create Draft" Clicked="OnSaveClicked" />
+            <Button Text="Back to Bills" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

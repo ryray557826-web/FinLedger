@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.EditTaxCodePage"
+             Title="Edit Tax Code">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Label Text="Edit Tax Code" FontSize="20" FontAttributes="Bold" />
+            <Entry x:Name="CodeEntry" Placeholder="Tax Code" MaxLength="20" />
+            <Entry x:Name="NameEntry" Placeholder="Tax Name" MaxLength="100" />
+            <Label Text="Tax Type" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="TypePicker" Title="Select Type" />
+            <Entry x:Name="RateEntry" Placeholder="Rate %" Keyboard="Numeric" />
+            <Label Text="Posting Account (optional)" FontSize="12" TextColor="Gray" />
+            <Picker x:Name="AccountPicker" Title="(None)" />
+            <Label x:Name="StatusInfoLabel" TextColor="Gray" FontSize="12" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Button Text="Save Changes" Clicked="OnSaveClicked" />
+            <Button Text="Back to Tax Codes" Clicked="OnBackClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

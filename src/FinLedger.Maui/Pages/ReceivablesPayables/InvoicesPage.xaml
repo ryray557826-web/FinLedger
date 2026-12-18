@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FinLedger.Maui.InvoicesPage"
+             Title="Invoices">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Invoices" FontSize="20" FontAttributes="Bold" />
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+            <Button Text="New Invoice" Clicked="OnNewClicked" />
+            <Button Text="View Details" Clicked="OnViewDetailsClicked" />
+            <Button Text="Edit Draft" Clicked="OnEditDraftClicked" />
+            <Button Text="Post Draft" Clicked="OnPostClicked" />
+        </HorizontalStackLayout>
+        <Label x:Name="StatusLabel" TextColor="Gray" FontSize="12" />
+        <CollectionView x:Name="InvoicesList" SelectionMode="Single" SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,4" CornerRadius="6">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding InvoiceNumber}" FontAttributes="Bold" />
+                            <Label Text="{Binding Customer.CustomerName}" />
+                            <Label Text="{Binding IssueDate, StringFormat='Issued: {0:yyyy-MM-dd}'}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Status}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
